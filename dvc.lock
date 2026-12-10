@@ -1,0 +1,22 @@
+schema: '2.0'
+stages:
+  validate:
+    cmd: python -m src.validate data/raw/churn.csv
+    deps:
+    - path: contracts/churn_contract.yaml
+      hash: md5
+      md5: d3811e0aaad4565f05a278d699b750be
+      size: 1003
+    - path: data/raw/churn.csv
+      hash: md5
+      md5: c65e5a41de11ad92a29f1ed606293237
+      size: 430945
+    - path: src/validate.py
+      hash: md5
+      md5: 02acee78a9f45c252e574a53cfcb9039
+      size: 3872
+    outs:
+    - path: reports/validation.json
+      hash: md5
+      md5: ff788245217366b2b3434cf082c03bfe
+      size: 110
