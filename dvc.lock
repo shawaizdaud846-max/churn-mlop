@@ -20,3 +20,62 @@ stages:
       hash: md5
       md5: ff788245217366b2b3434cf082c03bfe
       size: 110
+  prepare:
+    cmd: python -m src.prepare
+    deps:
+    - path: data/raw/churn.csv
+      hash: md5
+      md5: c65e5a41de11ad92a29f1ed606293237
+      size: 430945
+    - path: reports/validation.json
+      hash: md5
+      md5: ff788245217366b2b3434cf082c03bfe
+      size: 110
+    - path: src/prepare.py
+      hash: md5
+      md5: dbcf049d599ccc6ed0930bd752f435a1
+      size: 812
+    params:
+      params.yaml:
+        data.random_state: 42
+        data.test_size: 0.2
+    outs:
+    - path: data/processed/test.csv
+      hash: md5
+      md5: 450b29ec07d8ffa49ae7ec961ec1c821
+      size: 86297
+    - path: data/processed/train.csv
+      hash: md5
+      md5: c2a55e02ba2f4c47a15d9c44d37e5adf
+      size: 344773
+  train:
+    cmd: python -m src.train
+    deps:
+    - path: data/processed/test.csv
+      hash: md5
+      md5: 450b29ec07d8ffa49ae7ec961ec1c821
+      size: 86297
+    - path: data/processed/train.csv
+      hash: md5
+      md5: c2a55e02ba2f4c47a15d9c44d37e5adf
+      size: 344773
+    - path: src/train.py
+      hash: md5
+      md5: 128ce32079bffbeaf3baee6fea1fb20c
+      size: 3858
+    params:
+      params.yaml:
+        train:
+          model: random_forest
+          n_estimators: 200
+          max_depth: 8
+          min_samples_leaf: 5
+    outs:
+    - path: models/model.pkl
+      hash: md5
+      md5: 0f99fd9968844eb706b30176a57965e4
+      size: 4981682
+    - path: reports/metrics.json
+      hash: md5
+      md5: 96cdb4077eb0a9a9b72d0e3bbc1178f6
+      size: 109
