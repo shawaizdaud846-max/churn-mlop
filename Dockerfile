@@ -8,7 +8,7 @@ WORKDIR /app
 
 # Install dependencies first, so Docker can cache this layer
 COPY requirements-serve.txt .
-RUN pip install --no-cache-dir -r requirements-serve.txt
+RUN pip install --no-cache-dir --timeout 120 --retries 10 -r requirements-serve.txt
 
 # Copy only what the API needs
 COPY app/ app/

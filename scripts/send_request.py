@@ -22,5 +22,5 @@ customer = {
 }
 
 print("Health:", requests.get(f"{URL}/health", timeout=5).json())
-response = requests.post(f"{URL}/predict", json=customer, timeout=5)
+response = requests.post(f"{URL}/predict", json=customer, timeout=30)
 print("Prediction:", response.json())

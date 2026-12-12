@@ -73,8 +73,8 @@ stages:
     outs:
     - path: models/model.pkl
       hash: md5
-      md5: 79f6333b71db4f75b9908b30bd0d9722
-      size: 4276242
+      md5: 78dceed0f89d8f948d014e17eaaaad6e
+      size: 4278354
     - path: reports/metrics.json
       hash: md5
       md5: 37a42fdc0186a1b37e8e47e3c4966c11
