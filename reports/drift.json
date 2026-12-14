@@ -1,0 +1,12 @@
+{
+  "drift_share": 0.5,
+  "drifted_columns": [
+    "monthly_charges",
+    "total_charges",
+    "support_calls",
+    "contract"
+  ],
+  "threshold": 0.3,
+  "retrain": true,
+  "batch": "data/incoming/batch_drifted_handbook.csv"
+}
